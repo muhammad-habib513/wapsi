@@ -1,0 +1,5 @@
+node_modules
+dist
+amplify_outputs.json
+package-lock.json
+.amplify
