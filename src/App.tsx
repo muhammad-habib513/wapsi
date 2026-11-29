@@ -95,7 +95,6 @@ function Board({ signOut }: { signOut?: () => void }) {
   }
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     load();
   }, []);
 
