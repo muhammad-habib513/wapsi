@@ -47,17 +47,18 @@ api.root.addResource('stats').addMethod('GET', new LambdaIntegration(fn), {
   authorizationType: AuthorizationType.COGNITO,
 });
 
-// CloudWatch alarm + dashboard
+// CloudWatch alarm + dashboard (names must be unique per environment)
+const envName = process.env.AWS_BRANCH ?? 'sandbox';
 const errors = fn.metricErrors({ period: Duration.minutes(1) });
 new Alarm(stack, 'StatsErrorsAlarm', {
-  alarmName: 'wapsi-stats-errors',
+  alarmName: `wapsi-stats-errors-${envName}`,
   metric: errors,
   threshold: 1,
   evaluationPeriods: 1,
   comparisonOperator: ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
 });
 new Dashboard(stack, 'WapsiDashboard', {
-  dashboardName: 'Wapsi',
+  dashboardName: `Wapsi-${envName}`,
   widgets: [
     [
       new GraphWidget({
